@@ -1,45 +1,42 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
-const outfit = Outfit({ subsets: ["latin"] });
+const title = "Nyamadi Atsu | Full-stack developer";
+const description =
+  "Nyamadi Atsu, also known as Overwatch Coder, builds web applications for e-commerce, AI, and the teams that use them.";
 
 export const metadata: Metadata = {
-  title: "Welcome - Overwatch Coder | Porfolio",
-  description: "Overwatch Coder Porfolio website",
-  icons: {
-    icon: "/favicon.ico",
-  },
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary", title, description },
+  other: { "page-type": "service", "site-kind": "other" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#181a1e" },
+  ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${outfit.className} antialiased overflow-x-hidden`}
-        suppressHydrationWarning
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <section className="!light-mode dark:!dark-mode">
-            <div className="flex min-h-screen flex-col w-full mx-auto container">
-              <Navbar />
-              <main className="flex-1">{children}</main>
-              <Footer />
-            </div>
-          </section>
+    <html lang="en" data-type="service" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <a className="skip-link" href="#main-content">Skip to content</a>
+          <Navbar />
+          <main id="main-content" tabIndex={-1}>{children}</main>
+          <Footer />
         </ThemeProvider>
+        <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
       </body>
     </html>
   );

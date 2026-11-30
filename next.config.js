@@ -1,10 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  eslint: {
-    ignoreDuringBuilds: true,
+  output: "export",
+  images: {
+    loader: "custom",
+    loaderFile: "./lib/portfolio-image-loader.ts",
+    deviceSizes: [640, 1120],
+    imageSizes: [320],
   },
-  images: { unoptimized: true },
 };
 
 module.exports = nextConfig;

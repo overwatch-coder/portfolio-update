@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-vision="folio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Four local design prototypes for the portfolio of Nyamadi Atsu.">
+  <title>Nyamadi Atsu · Portfolio prototypes</title>
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="portfolio"></div>
+
+  <nav class="switcher" aria-label="Switch prototype vision">
+    <button type="button" class="cycle" data-cycle="-1" aria-label="Previous vision"><span class="caret left" aria-hidden="true"></span></button>
+    <div class="vision-choices" aria-label="Design visions">
+      <button type="button" data-choice="folio">Folio</button>
+      <button type="button" data-choice="screening">Screening Room</button>
+      <button type="button" data-choice="index">Studio Index</button>
+      <button type="button" data-choice="letter">Olive Letter</button>
+    </div>
+    <output id="current-vision" aria-live="polite"></output>
+    <button type="button" class="cycle" data-cycle="1" aria-label="Next vision"><span class="caret" aria-hidden="true"></span></button>
+  </nav>
+
+  <noscript><p>Enable JavaScript to switch between the four portfolio designs.</p></noscript>
+</body>
+</html>

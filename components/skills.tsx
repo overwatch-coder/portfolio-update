@@ -1,211 +1,81 @@
-"use client";
-
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useTheme } from "next-themes";
-import Link from "next/link";
+import * as Tabs from "@radix-ui/react-tabs";
+import { VscVscode } from "react-icons/vsc";
 import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiTailwindcss,
-  SiRedux,
-  SiHtml5,
-  SiCss3,
-  SiJavascript,
-  SiNodedotjs,
-  SiExpress,
-  SiPython,
-  SiMongodb,
-  SiGit,
-  SiGithub,
-  SiVisualstudiocode,
-  SiVercel,
-  SiFigma,
-  SiPostman,
-  SiLaravel,
-  SiPhp,
-  SiNestjs,
+  SiCss, SiExpress, SiFigma, SiGit, SiGithub, SiHtml5, SiJavascript,
+  SiLaravel, SiMongodb, SiNestjs, SiNextdotjs, SiNodedotjs, SiPhp,
+  SiPostman, SiReact, SiRedux, SiTailwindcss, SiTypescript, SiVercel,
 } from "react-icons/si";
 
-const skills = {
-  frontend: [
-    {
-      name: "React",
-      icon: SiReact,
-      link: "https://reactjs.org/",
-      color: { light: "#61DBFB", dark: "#61DBFB" },
-    },
-    {
-      name: "Next.js",
-      icon: SiNextdotjs,
-      link: "https://nextjs.org/",
-      color: { light: "#000000", dark: "#ffffff" },
-    },
-    {
-      name: "TypeScript",
-      icon: SiTypescript,
-      link: "https://www.typescriptlang.org/",
-      color: { light: "#007ACC", dark: "#007ACC" },
-    },
-    {
-      name: "Tailwind CSS",
-      icon: SiTailwindcss,
-      link: "https://tailwindcss.com/",
-      color: { light: "#38BDF8", dark: "#38BDF8" },
-    },
-    {
-      name: "Redux",
-      icon: SiRedux,
-      link: "https://redux.js.org/",
-      color: { light: "#764ABC", dark: "#764ABC" },
-    },
-    {
-      name: "HTML5",
-      icon: SiHtml5,
-      link: "https://developer.mozilla.org/en-US/docs/Web/HTML",
-      color: { light: "#E44D26", dark: "#E44D26" },
-    },
-    {
-      name: "CSS3",
-      icon: SiCss3,
-      link: "https://developer.mozilla.org/en-US/docs/Web/CSS",
-      color: { light: "#264DE4", dark: "#264DE4" },
-    },
-    {
-      name: "JavaScript",
-      icon: SiJavascript,
-      link: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-      color: { light: "#F0DB4F", dark: "#F0DB4F" },
-    },
-  ],
-  backend: [
-    {
-      name: "Node.js",
-      icon: SiNodedotjs,
-      link: "https://nodejs.org/",
-      color: { light: "#68A063", dark: "#68A063" },
-    },
-    {
-      name: "Express",
-      icon: SiExpress,
-      link: "https://expressjs.com/",
-      color: { light: "#000000", dark: "#ffffff" },
-    },
-    {
-      name: "MongoDB",
-      icon: SiMongodb,
-      link: "https://www.mongodb.com/",
-      color: { light: "#4DB33D", dark: "#4DB33D" },
-    },
-    {
-      name: "Laravel",
-      icon: SiLaravel,
-      link: "https://laravel.com/",
-      color: { light: "#FF2D20", dark: "#FF2D20" },
-    },
-    {
-      name: "PHP",
-      icon: SiPhp,
-      link: "https://www.php.net/",
-      color: { light: "#777BB4", dark: "#777BB4" },
-    },
-    {
-      name: "NestJS",
-      icon: SiNestjs,
-      link: "https://nestjs.com/",
-      color: { light: "#E0234E", dark: "#E0234E" },
-    },
-  ],
-  tools: [
-    {
-      name: "Git",
-      icon: SiGit,
-      link: "https://git-scm.com/",
-      color: { light: "#F1502F", dark: "#F1502F" },
-    },
-    {
-      name: "GitHub",
-      icon: SiGithub,
-      link: "https://github.com/",
-      color: { light: "#181717", dark: "#ffffff" },
-    },
-    {
-      name: "VS Code",
-      icon: SiVisualstudiocode,
-      link: "https://code.visualstudio.com/",
-      color: { light: "#0078D4", dark: "#0078D4" },
-    },
-    {
-      name: "Vercel",
-      icon: SiVercel,
-      link: "https://vercel.com/",
-      color: { light: "#000000", dark: "#ffffff" },
-    },
-    {
-      name: "Figma",
-      icon: SiFigma,
-      link: "https://www.figma.com/",
-      color: { light: "#F24E1E", dark: "#F24E1E" },
-    },
-    {
-      name: "Postman",
-      icon: SiPostman,
-      link: "https://www.postman.com/",
-      color: { light: "#F7A300", dark: "#F7A300" },
-    },
-  ],
-};
+const skills = [
+  {
+    id: "frontend",
+    label: "Frontend",
+    items: [
+      { name: "React", icon: SiReact, url: "https://reactjs.org/", color: "#0780a0" },
+      { name: "Next.js", icon: SiNextdotjs, url: "https://nextjs.org/" },
+      { name: "TypeScript", icon: SiTypescript, url: "https://www.typescriptlang.org/", color: "#3178c6" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, url: "https://tailwindcss.com/", color: "#027c96" },
+      { name: "Redux", icon: SiRedux, url: "https://redux.js.org/", color: "#764abc" },
+      { name: "HTML", icon: SiHtml5, url: "https://developer.mozilla.org/en-US/docs/Web/HTML", color: "#e34f26" },
+      { name: "CSS", icon: SiCss, url: "https://developer.mozilla.org/en-US/docs/Web/CSS", color: "#663399" },
+      { name: "JavaScript", icon: SiJavascript, url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", color: "#d3a600" },
+    ],
+  },
+  {
+    id: "backend",
+    label: "Backend",
+    items: [
+      { name: "Node.js", icon: SiNodedotjs, url: "https://nodejs.org/", color: "#43853d" },
+      { name: "Express", icon: SiExpress, url: "https://expressjs.com/" },
+      { name: "MongoDB", icon: SiMongodb, url: "https://www.mongodb.com/", color: "#14814a" },
+      { name: "Laravel", icon: SiLaravel, url: "https://laravel.com/", color: "#ff2d20" },
+      { name: "PHP", icon: SiPhp, url: "https://www.php.net/", color: "#777bb3" },
+      { name: "NestJS", icon: SiNestjs, url: "https://nestjs.com/", color: "#e0234e" },
+    ],
+  },
+  {
+    id: "tools",
+    label: "Tools",
+    items: [
+      { name: "Git", icon: SiGit, url: "https://git-scm.com/", color: "#f05032" },
+      { name: "GitHub", icon: SiGithub, url: "https://github.com/" },
+      { name: "VS Code", icon: VscVscode, url: "https://code.visualstudio.com/", color: "#007acc" },
+      { name: "Vercel", icon: SiVercel, url: "https://vercel.com/" },
+      { name: "Figma", icon: SiFigma, url: "https://www.figma.com/", color: "#f24e1e" },
+      { name: "Postman", icon: SiPostman, url: "https://www.postman.com/", color: "#e45425" },
+    ],
+  },
+];
 
 export function Skills() {
-  const { theme } = useTheme();
-
   return (
-    <section id="skills" className="container py-10 -mt-12">
-      <div className="group">
-        <h2 className="text-[10vw] translate-y-20 leading-[100%] uppercase font-semibold text-center bg-gradient-to-r from-gray-400 to-gray-800 bg-clip-text text-transparent transition-all ease-linear px-4 md:px-10">
-          Skills
-        </h2>
-        <div className="h-40 relative z-10 grid place-content-center text-2xl rounded-tr-full rounded-tl-full"></div>
+    <section id="skills" className="section" aria-labelledby="skills-title">
+      <div className="wrap section-split">
+        <div>
+          <h2 id="skills-title">Tools & skills</h2>
+        </div>
+        <Tabs.Root defaultValue="frontend">
+          <Tabs.List className="tab-list" aria-label="Skill categories">
+            {skills.map(({ label, id }) => (
+              <Tabs.Trigger key={id} value={id} className="tab">{label}</Tabs.Trigger>
+            ))}
+          </Tabs.List>
+          {skills.map(({ id, items }) => (
+            <Tabs.Content key={id} value={id}>
+              <ul className="skill-grid">
+                {items.map(({ name, icon: Icon, url, color }) => (
+                  <li key={name}>
+                    <a className="skill-link" href={url} target="_blank" rel="noreferrer">
+                      <Icon size={18} color={color} aria-hidden="true" />
+                      {name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Tabs.Content>
+          ))}
+        </Tabs.Root>
       </div>
-
-      <Tabs defaultValue="frontend" className="w-full px-4 md:px-10">
-        <TabsList className="grid w-full grid-cols-3 mb-12">
-          <TabsTrigger value="frontend">Frontend</TabsTrigger>
-          <TabsTrigger value="backend">Backend</TabsTrigger>
-          <TabsTrigger value="tools">Tools</TabsTrigger>
-        </TabsList>
-        {Object.entries(skills).map(([category, items]) => (
-          <TabsContent key={category} value={category}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {items.map((skill) => (
-                <Card key={skill.name}>
-                  <CardContent className="flex items-center gap-3 justify-center p-6">
-                    <skill.icon
-                      size={20}
-                      color={
-                        theme
-                          ? theme === "light"
-                            ? skill.color.light
-                            : skill.color.dark
-                          : skill.color.dark
-                      }
-                    />
-                    <Link
-                      href={skill.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-center font-medium"
-                    >
-                      {skill.name}
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </TabsContent>
-        ))}
-      </Tabs>
     </section>
   );
 }

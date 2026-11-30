@@ -1,112 +1,60 @@
-# Modern Portfolio — Overwatch Coder
+# Nyamadi Atsu · Portfolio
 
-A personal portfolio website for **Nyamadi Atsu** (Overwatch Coder), a Full Stack Developer and Master's student in Collective Intelligence. Built with **Next.js 15**, **TypeScript**, and **Tailwind CSS**, the site showcases projects, experience, and skills with smooth animations and a clean, responsive design.
+Personal portfolio for Nyamadi Atsu, also known as Overwatch Coder. The site collects selected web projects, work history, technical skills, and contact information.
 
-## GitHub Profile
+## Run locally
 
-[![GitHub](https://img.shields.io/badge/View-GitHub-black?logo=github)](https://github.com/overwatch-coder)
+Use Node.js 22.13 or newer in the 22.x line, or Node.js 24 or newer, and npm.
 
----
-
-## Features
-
-- **Hero** — Animated typing introduction with links to GitHub, LinkedIn, and email
-- **About** — Personal bio with resume download
-- **Experience** — Scroll-animated work history cards
-- **Projects** — Tabbed showcase of Full Stack, Frontend, and AI web app projects
-- **Skills** — Tabbed icon grid for Frontend, Backend, and Developer Tools
-- **Contact** — Mailto-based contact form with social media links
-- **Dark / Light mode** — System-aware theme toggle via `next-themes`
-- **Smooth scrolling** — Powered by Lenis
-
----
-
-## Tech Stack
-
-| Layer | Technologies |
-| --- | --- |
-| Framework | Next.js 15 (static export) |
-| Language | TypeScript |
-| Styling | Tailwind CSS, tailwindcss-animate |
-| UI Components | Radix UI, shadcn/ui, Lucide React, React Icons |
-| Animations | Framer Motion, Lenis |
-| Forms | React Hook Form, Zod |
-| Carousel | Embla Carousel |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm, yarn, or pnpm
-
-### Installation
-
-```bash
-# Clone the repository
-git clone <your-repo-url>
-cd <repo-directory>
-
-# Install dependencies
-npm install
-```
-
-### Development
-
-```bash
+```sh
+git clone https://github.com/overwatch-coder/portfolio-update.git
+cd portfolio-update
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [localhost:3000](http://localhost:3000).
 
-### Build
+## Check, build, and preview
 
-```bash
-npm run build
-```
-
-The site is configured for **static export** (`output: 'export'`). The build output is placed in the `out/` directory and can be deployed to any static hosting provider (e.g. Vercel, Netlify, GitHub Pages).
-
-### Lint
-
-```bash
+```sh
 npm run lint
+npm run typecheck
+npm run build
+npm start
 ```
 
----
+The Next.js App Router builds a static export in `out/`. `npm start` serves that directory locally after a build. Deploy the contents of `out/` to a static host, or let Vercel build the Next.js project. The portfolio requires no environment variables or backend services.
 
-## Project Structure
+The contact form opens a draft in the visitor’s email app. Visitors send the message from there, or use the email address listed on the page.
 
+## Update the portfolio
+
+| Content | Location |
+| --- | --- |
+| Intro and portrait | [`components/hero.tsx`](components/hero.tsx) |
+| Projects, categories, and links | [`components/projects.tsx`](components/projects.tsx) |
+| Experience, background, and skills | [`components/`](components/) |
+| Contact details, navigation, and résumé path | [`lib/portfolio.ts`](lib/portfolio.ts) |
+| Tailwind CSS 4 theme and responsive styles | [`app/globals.css`](app/globals.css) |
+| WebP portrait and project screenshots | [`public/work/`](public/work/) |
+
+Each WebP in the portfolio has a 1120px-wide original for the site and smaller `-320.webp` and `-640.webp` variants. Keep the three versions together when replacing a screenshot.
+
+The site uses Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Radix Tabs. TypeScript stays on 6.x for compatibility with Next.js build-time checking and typescript-eslint. The lockfile records the exact versions.
+
+## Taste Skill
+
+The redesign used [Taste Skill](https://www.tasteskill.dev/guide). To install it for Codex in this checkout, run the following command and start a new Codex session.
+
+```sh
+npx skills add Leonxlnx/taste-skill --agent codex --skill design-taste-frontend --yes
 ```
-├── app/                  # Next.js App Router (layout, page, global styles)
-├── components/           # Page sections and reusable UI components
-│   ├── hero.tsx
-│   ├── about.tsx
-│   ├── experience.tsx
-│   ├── projects.tsx
-│   ├── skills.tsx
-│   ├── contact.tsx
-│   ├── navbar.tsx
-│   ├── footer.tsx
-│   └── ui/               # shadcn/ui primitives
-├── lib/                  # Utility helpers
-├── public/               # Static assets (images, CV PDF)
-├── tailwind.config.ts
-└── next.config.js
-```
 
----
+The project records the skill revision in `skills-lock.json`. The portrait animation uses the upstream picture-develops module under its [MIT license](public/assets/moments/LICENSE).
 
-## Connect
+## Contact
 
-- **GitHub** — [github.com/overwatch-coder](https://github.com/overwatch-coder)
-- **LinkedIn** — [linkedin.com/in/nyamadi-atsu](https://www.linkedin.com/in/nyamadi-atsu/)
-- **Email** — [devbrainy98@gmail.com](mailto:devbrainy98@gmail.com)
-
----
-
-## License
-
-This repository does not currently include a `LICENSE` file. Add a license file if you intend to make the project available for reuse or redistribution.
+- [GitHub](https://github.com/overwatch-coder)
+- [LinkedIn](https://www.linkedin.com/in/nyamadi-atsu/)
+- [Email](mailto:devbrainy98@gmail.com)

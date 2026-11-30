@@ -1,70 +1,25 @@
-"use client";
-import { MdOutlineEmail } from "react-icons/md";
-import Link from "next/link";
-import { motion } from "framer-motion";
-
 import { BsGithub, BsInstagram, BsLinkedin, BsWhatsapp } from "react-icons/bs";
 import { FaXTwitter } from "react-icons/fa6";
+import { github, linkedin } from "@/lib/portfolio";
 
 const socials = [
-  {
-    platform: "Instagram",
-    url: "https://www.instagram.com/brainy_201/",
-    icon: BsInstagram,
-  },
-  {
-    platform: "Twitter",
-    url: "https://www.twitter.com/overwatch_coder",
-    icon: FaXTwitter,
-  },
-  {
-    platform: "Github",
-    url: "https://www.github.com/overwatch-coder",
-    icon: BsGithub,
-  },
-  {
-    platform: "LinkedIn",
-    url: "https://www.linkedin.com/in/nyamadi-atsu/",
-    icon: BsLinkedin,
-  },
-  {
-    platform: "WhatsApp",
-    url: "https://wa.me/+212777824970",
-    icon: BsWhatsapp,
-  },
-  {
-    platform: "Email",
-    url: "mailto:devbrainy98@gmail.com?subject=Request Help From Overwatch Coder",
-    icon: MdOutlineEmail,
-  },
+  { label: "GitHub", href: github, icon: BsGithub },
+  { label: "LinkedIn", href: linkedin, icon: BsLinkedin },
+  { label: "Instagram", href: "https://www.instagram.com/brainy_201/", icon: BsInstagram },
+  { label: "X", href: "https://www.twitter.com/overwatch_coder", icon: FaXTwitter },
+  { label: "WhatsApp", href: "https://wa.me/+212777824970", icon: BsWhatsapp },
 ];
 
-const SocialMedia = ({ classes }: { classes?: string }) => {
+export function SocialMedia() {
   return (
-    <div className="pt-3 flex flex-col items-start gap-y-3">
-      <h2
-        className={`tracking-wider text-sm uppercase ${
-          classes ? classes : "text-slate-900 border-slate-900"
-        } border-b-2`}
-      >
-        Let&apos;s Link Up On Social Media
-      </h2>
-
-      <div className="pt-3 flex items-center gap-x-5">
-        {socials.map((social, index) => (
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            key={index}
-            className="flex items-center gap-4"
-          >
-            <Link href={social.url} target="_blank">
-              <social.icon className={"text-xl md:text-2xl"} />
-            </Link>
-          </motion.div>
-        ))}
-      </div>
-    </div>
+    <ul className="social-links" aria-label="Social profiles">
+      {socials.map(({ label, href, icon: Icon }) => (
+        <li key={label}>
+          <a className="icon-button" href={href} target="_blank" rel="noreferrer" aria-label={label}>
+            <Icon aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
-};
-
-export default SocialMedia;
+}

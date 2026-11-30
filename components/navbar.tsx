@@ -1,99 +1,79 @@
 "use client";
 
-import { Moon, Sun, Menu } from "lucide-react";
-import { useTheme } from "next-themes";
+import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "next-themes";
+import { useRef, useState } from "react";
+import { navigation, resume } from "@/lib/portfolio";
 
 export function Navbar() {
-  const { setTheme, theme } = useTheme();
-  const [isOpen, setIsOpen] = useState(false);
-
-  const navItems = [
-    { href: "#about", label: "About" },
-    { href: "#experience", label: "Experience" },
-    { href: "#projects", label: "Projects" },
-    { href: "#skills", label: "Skills" },
-    { href: "#contact", label: "Contact" },
-  ];
+  const { resolvedTheme, setTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky left-0 mx-auto top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="container flex h-16 items-center justify-between px-4 md:px-10">
-        <Link href="/" className="text-xl xl:text-2xl font-bold">
-          Overwatch.
+    <header
+      className="nav site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <div className="wrap header-row">
+        <Link className="brand" href="/" onClick={() => setMenuOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">NA</span>
+          Nyamadi Atsu
         </Link>
 
-        <div className="flex items-center gap-5">
-          <div className="hidden md:flex items-center space-x-6">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium transition-colors hover:text-primary"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navigation.map(({ href, label }) => (
+            <a key={href} className="nav-link" href={href}>{label}</a>
+          ))}
+        </nav>
 
-          <div className="flex items-center space-x-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            >
-              {theme === "light" ? (
-                <Moon className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              ) : (
-                <Sun className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              )}
-            </Button>
+        <div className="header-actions flex items-center gap-2">
+          <button
+            type="button"
+            className="icon-button theme-toggle"
+            aria-label="Dark theme"
+            aria-pressed={resolvedTheme === "dark"}
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+          >
+            <Moon className="moon-icon" aria-hidden="true" />
+            <Sun className="sun-icon" aria-hidden="true" />
+          </button>
+          <a className="button button-outline header-resume" href={resume} download>
+            Résumé <Download aria-hidden="true" />
+          </a>
+          <button
+            ref={menuButton}
+            type="button"
+            className="icon-button nav__toggle menu-button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              onClick={() => setIsOpen(!isOpen)}
-            >
-              <Menu className="h-5 w-5" />
-            </Button>
-          </div>
+      <nav
+        className="mobile-nav"
+        id="mobile-navigation"
+        aria-label="Main navigation"
+        hidden={!menuOpen}
+      >
+        <div className="wrap flex flex-col py-2">
+          {navigation.map(({ href, label }) => (
+            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+          ))}
+          <a href={resume} download onClick={() => setMenuOpen(false)}>Download résumé</a>
         </div>
       </nav>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="md:hidden border-t"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <nav className="flex flex-col space-y-4 p-6">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-base font-medium transition-colors hover:text-primary py-2"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

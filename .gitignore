@@ -33,3 +33,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local skill installation and design check artifacts
+/.agents/skills/design-taste-frontend/
+/.taste-skill/

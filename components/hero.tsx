@@ -1,58 +1,51 @@
-import { Button } from "@/components/ui/button";
-import TypingAnimation from "@/components/ui/typing-animation";
-import { ArrowRight, Mail } from "lucide-react";
-import Link from "next/link";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-
-const socials = [
-  {
-    platform: "Github",
-    url: "https://www.github.com/overwatch-coder",
-    icon: FaGithub,
-  },
-  {
-    platform: "LinkedIn",
-    url: "https://www.linkedin.com/in/nyamadi-atsu/",
-    icon: FaLinkedin,
-  },
-  {
-    platform: "Email",
-    url: "mailto:devbrainy98@gmail.com?subject=Request Help From Overwatch Coder",
-    icon: Mail,
-  },
-];
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { emailLink, github, linkedin } from "@/lib/portfolio";
 
 export function Hero() {
   return (
-    <section className="space-y-6 pb-8 pt-6 md:pb-12 md:pt-10 lg:py-10">
-      <div className="container flex max-w-[64rem] flex-col items-center gap-4 text-center mx-auto">
-        <TypingAnimation
-          text="Hi, I am Overwatch Coder."
-          className="font-bold text-3xl sm:text-5xl md:text-6xl lg:text-7xl"
-          duration={200}
-        />
-        <p className="max-w-[42rem] leading-normal text-muted-foreground sm:text-xl sm:leading-8">
-          Full Stack Developer passionate about building beautiful, functional,
-          and user-centered digital experiences.
-        </p>
-        <div className="space-x-4">
-          <Button asChild>
-            <Link href="#contact">
-              Contact Me <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-          <Button variant="outline" asChild>
-            <Link href="#projects">View Projects</Link>
-          </Button>
+    <section id="top" className="hero" data-enter aria-labelledby="hero-title">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow hero-byline">Nyamadi Atsu <span aria-hidden="true">/</span> Overwatch Coder</p>
+          <h1 id="hero-title" className="hero-title">
+            Full-stack <em>developer.</em>
+          </h1>
+          <p className="hero-lead">
+            I build online stores, AI tools, and the dashboards teams use to manage their work.
+          </p>
+          <div className="hero-actions flex flex-wrap gap-3">
+            <a className="button button-primary" href="#projects">
+              View projects <ArrowDown aria-hidden="true" />
+            </a>
+            <a className="button button-outline" href="#contact">
+              Get in touch <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <div className="hero-links flex flex-wrap gap-x-5">
+            <a className="text-link" href={github} target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a className="text-link" href={linkedin} target="_blank" rel="noreferrer">
+              LinkedIn <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a className="text-link" href={emailLink}>
+              Email <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
         </div>
-        <div className="flex gap-4 mt-4">
-          {socials.map((social) => (
-            <Button variant="ghost" size="icon" asChild key={social.platform}>
-              <Link href={social.url} target="_blank">
-                <social.icon className="h-5 w-5" />
-              </Link>
-            </Button>
-          ))}
+
+        <div className="portrait-mat">
+          <figure className="portrait" data-moment="picture-develops" data-moment-opts='{"look":"film"}'>
+            <Image
+              src="/work/nyamadi-atsu.webp"
+              alt="Nyamadi Atsu looking through the viewfinder of a camera"
+              width={1120}
+              height={1120}
+              sizes="(min-width: 1264px) 516px, (min-width: 821px) 44vw, 92vw"
+              preload
+            />
+          </figure>
         </div>
       </div>
     </section>
