@@ -38,7 +38,7 @@ export function Hero() {
         <div className="portrait-mat">
           <figure className="portrait" data-moment="picture-develops" data-moment-opts='{"look":"film"}'>
             <Image
-              src="/work/nyamadi-atsu.webp"
+              src="/work/nyamadi-atsu"
               alt="Nyamadi Atsu looking through the viewfinder of a camera"
               width={1120}
               height={1120}

@@ -2,7 +2,7 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
-type ProjectCategory = "fullstack" | "frontend" | "ai";
+type ProjectCategory = "fullstack" | "frontend";
 
 type Project = {
   title: string;
@@ -10,6 +10,7 @@ type Project = {
   skillset: string[];
   image: string;
   imageHeight: number;
+  imageFit?: "contain";
   github?: string;
   demo: string;
 };
@@ -74,6 +75,17 @@ const projects: Record<ProjectCategory, Project[]> = {
     },
   ],
   fullstack: [
+    {
+      title: "WoPhoto",
+      github: "https://github.com/overwatch-coder/wophoto-tanstack",
+      demo: "https://wophotos.vercel.app/",
+      description:
+        "A studio operations platform for photography and multimedia teams to manage projects, schedules, equipment, and client reviews. Its AI Studio Copilot searches the workspace and proposes actions.",
+      skillset: ["TanStack Start", "React", "TypeScript", "PostgreSQL", "Prisma"],
+      image: "wophoto",
+      imageHeight: 668,
+      imageFit: "contain",
+    },
     {
       title: "StreameFlix",
       github: "https://github.com/overwatch-coder/streameflix",
@@ -149,57 +161,29 @@ const projects: Record<ProjectCategory, Project[]> = {
       imageHeight: 522,
     },
   ],
-  ai: [
-    {
-      title: "LetterCraft",
-      github: "https://github.com/overwatch-coder/lettercraft",
-      demo: "https://lettercraft.vercel.app/",
-      description:
-        "A cover letter generator that adapts a draft to a job description and the applicant’s profile.",
-      skillset: ["React", "TypeScript", "Vite", "Tailwind CSS", "OpenAI API"],
-      image: "lettercraft",
-      imageHeight: 515,
-    },
-    {
-      title: "StudyBot",
-      github: "https://github.com/overwatch-coder/studybot",
-      demo: "https://studybot-ai.vercel.app/",
-      description:
-        "An AI study assistant that generates study materials and answers questions.",
-      skillset: [
-        "React",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS",
-        "OpenAI API",
-        "Supabase",
-      ],
-      image: "studybot",
-      imageHeight: 515,
-    },
-  ],
 };
 
-const featured = ["elita", "streameflix", "lettercraft", "nobies-lens"];
+const featured = ["wophoto", "streameflix", "moneys-outlet", "elita-apparel"];
 const byImage = new Map(Object.values(projects).flat().map((item) => [item.image, item]));
 const featuredProjects = featured.flatMap((image) => byImage.get(image) ?? []);
 const categories = [
   { id: "featured", label: "Featured", items: featuredProjects },
   { id: "fullstack", label: "Full stack", items: projects.fullstack },
   { id: "frontend", label: "Frontend", items: projects.frontend },
-  { id: "ai", label: "AI apps", items: projects.ai },
 ];
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, eager }: { project: Project; eager: boolean }) {
   return (
     <article className="project-card">
-      <div className="project-image">
+      <div className={project.imageFit === "contain" ? "project-image project-image-contained" : "project-image"}>
         <Image
-          src={`/work/${project.image}.webp`}
+          src={`/work/${project.image}`}
           alt={`${project.title} website screenshot`}
           width={1120}
           height={project.imageHeight}
           sizes="(min-width: 1328px) 595px, (min-width: 700px) 46vw, 92vw"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "low" : undefined}
         />
       </div>
       <div className="project-body">
@@ -251,7 +235,9 @@ export function Projects() {
           {categories.map(({ id, items }) => (
             <Tabs.Content key={id} value={id} className="project-panel">
               <div className="project-grid">
-                {items.map((project) => <ProjectCard key={project.image} project={project} />)}
+                {items.map((project, index) => (
+                  <ProjectCard key={project.image} project={project} eager={id === "featured" && index < 2} />
+                ))}
               </div>
             </Tabs.Content>
           ))}

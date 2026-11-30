@@ -1,15 +1,17 @@
-import { emailLink, github, linkedin } from "@/lib/portfolio";
+import { ArrowUpRight } from "lucide-react";
+import { SocialMedia } from "@/components/social-media";
+import { email, emailLink } from "@/lib/portfolio";
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-row">
-        <p>© {new Date().getFullYear()} Nyamadi Atsu</p>
-        <div className="flex flex-wrap gap-x-5">
-          <a className="text-link" href={github} target="_blank" rel="noreferrer">GitHub</a>
-          <a className="text-link" href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className="text-link" href={emailLink}>Email</a>
-        </div>
+    <footer id="contact" className="site-footer" aria-labelledby="contact-title">
+      <div className="wrap footer-content">
+        <h2 id="contact-title">Get in touch</h2>
+        <p className="contact-intro">Have a project in mind or a role you’d like to discuss?</p>
+        <a className="text-link contact-email" href={emailLink}>
+          {email} <ArrowUpRight aria-hidden="true" />
+        </a>
+        <SocialMedia />
       </div>
     </footer>
   );

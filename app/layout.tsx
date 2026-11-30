@@ -36,7 +36,12 @@ export default function RootLayout({
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
         </ThemeProvider>
-        <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
+        <Script
+          src="/assets/moments/moments.js"
+          type="module"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

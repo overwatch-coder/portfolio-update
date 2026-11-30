@@ -5,8 +5,8 @@ const roles = [
     location: "Morocco",
     period: "Jun 2026 – Present",
     points: [
-      "Refine Shopify storefronts, including product pages, carts, bundles, and rewards.",
-      "Build Shopify integrations and backend workflows for AI-assisted product imports.",
+      "Build and maintain full-stack web applications with Next.js.",
+      "Work across user interfaces, backend services, and application integrations.",
     ],
   },
   {
@@ -27,16 +27,6 @@ const roles = [
     points: [
       "Translated Figma designs into responsive React and Next.js pages.",
       "Integrated frontend workflows with APIs and built authentication and backend endpoints in Laravel and Node.js.",
-    ],
-  },
-  {
-    title: "Freelance Web Designer & UI Developer",
-    organization: "Freelance",
-    location: "Morocco",
-    period: "Aug 2021 – Jun 2023",
-    points: [
-      "Designed and built responsive websites with TypeScript, React, and Next.js.",
-      "Improved page speed and refined interfaces for easier navigation.",
     ],
   },
 ];

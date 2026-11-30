@@ -3,11 +3,18 @@
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { navigation, resume } from "@/lib/portfolio";
+
+const subscribeToHydration = () => () => undefined;
 
 export function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
+  const darkThemePressed = useSyncExternalStore(
+    subscribeToHydration,
+    () => resolvedTheme === "dark",
+    () => false,
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -23,8 +30,8 @@ export function Navbar() {
     >
       <div className="wrap header-row">
         <Link className="brand" href="/" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">NA</span>
-          Nyamadi Atsu
+          <span className="brand-mark" aria-hidden="true">OW</span>
+          Overwatch
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -38,7 +45,7 @@ export function Navbar() {
             type="button"
             className="icon-button theme-toggle"
             aria-label="Dark theme"
-            aria-pressed={resolvedTheme === "dark"}
+            aria-pressed={darkThemePressed}
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
           >
             <Moon className="moon-icon" aria-hidden="true" />

@@ -26,7 +26,7 @@ npm start
 
 The Next.js App Router builds a static export in `out/`. `npm start` serves that directory locally after a build. Deploy the contents of `out/` to a static host, or let Vercel build the Next.js project. The portfolio requires no environment variables or backend services.
 
-The contact form opens a draft in the visitor’s email app. Visitors send the message from there, or use the email address listed on the page.
+The contact footer links to email and social profiles.
 
 ## Update the portfolio
 
@@ -39,7 +39,7 @@ The contact form opens a draft in the visitor’s email app. Visitors send the m
 | Tailwind CSS 4 theme and responsive styles | [`app/globals.css`](app/globals.css) |
 | WebP portrait and project screenshots | [`public/work/`](public/work/) |
 
-Each WebP in the portfolio has a 1120px-wide original for the site and smaller `-320.webp` and `-640.webp` variants. Keep the three versions together when replacing a screenshot.
+Pass the image path without an extension to the portfolio image loader. For `/work/example`, the loader serves `example.webp` at 1120px, plus `example-320.webp` and `example-640.webp` at smaller sizes.
 
 The site uses Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Radix Tabs. TypeScript stays on 6.x for compatibility with Next.js build-time checking and typescript-eslint. The lockfile records the exact versions.
 

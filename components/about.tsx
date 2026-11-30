@@ -10,17 +10,11 @@ export function About() {
         </div>
         <div className="about-copy">
           <p className="about-lead">
-            I’m Nyamadi Mawumenyo Atsu, a full-stack developer with a master’s
-            degree in embedded electronics.
+            I am Nyamadi Atsu, a full-stack developer.
           </p>
           <p>
-            I’ve built and deployed web applications for shopping, studying,
-            and managing day-to-day work. I work across the interface, APIs,
-            and data those applications depend on.
-          </p>
-          <p>
-            My studies covered programming and machine learning, with hands-on
-            work in MATLAB, Proteus, AutoCAD, LabVIEW, Python, R, and Arduino.
+            I build web applications with Next.js, React, and TypeScript. My work
+            spans user interfaces, backend APIs, and databases.
           </p>
           <a className="button button-outline mt-2" href={resume} download>
             Download résumé <Download aria-hidden="true" />
